@@ -1,12 +1,11 @@
-name: Run Tagging and Release
+name: Run release
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: "Version"
-        required: true
-        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "package.json"
 
 permissions: {}
 
@@ -14,6 +13,4 @@ jobs:
   call:
     permissions:
       contents: write
-    uses: chick-p/github-actions-shared-workflow/.github/workflows/release.yml@2f12e0eb5d446e4f36a1247417445beda6ac474e # v0.4.1
-    with:
-      version: ${{ inputs.version }}
+    uses: chick-p/github-actions-shared-workflow/.github/workflows/release-npm-package-auto.yml@2f12e0eb5d446e4f36a1247417445beda6ac474e # v0.4.1
